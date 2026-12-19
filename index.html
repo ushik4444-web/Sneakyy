@@ -4,7 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Sneaky AI 6.2</title>
+<title>Sneaky AI 1.2</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="shortcut icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
 
@@ -455,7 +458,7 @@ body.g-cut .g-stage,body.g-cut .g-edit,body.g-cut .g-res,body.g-cut .g-bet{trans
 @keyframes ny-tw{0%,100%{opacity:1}50%{opacity:.55}}
 body.ny #ny-snow,body.ny .ny-lights{display:block}
 body.ny::after{content:"";position:fixed;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to top,rgba(190,220,255,.09),transparent);pointer-events:none;z-index:845}
-body.ny .brand-mark,body.ny .nav-item.active{box-shadow:0 0 0 1px rgba(190,225,255,.35),0 0 22px rgba(120,190,255,.18)}
+body.ny .brand-mark,body.ny .nav-item.active{box-shadow:0 0 0 1px rgba(255,255,255,.4),0 0 22px rgba(255,255,255,.12)}
 body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
 
 .g-pw .g-scanline{top:0;height:100%;background:none!important;box-shadow:none!important;will-change:transform;animation:g-sc4 1.05s ease-in-out infinite alternate!important}
@@ -475,7 +478,7 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
 <div id="splash-screen">
   <div class="splash-content">
     <div class="splash-logo"><svg class="icon"><use href="#i-sparkles"/></svg></div>
-    <h1>Sneaky AI 6.2</h1>
+    <h1>Sneaky AI 1.2</h1>
     <p>Инициализация нейросети...<br>Модуль распознавания форм и цветов</p>
     <div class="splash-tap">Коснитесь экрана, чтобы начать</div>
   </div>
@@ -524,7 +527,7 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
       <button class="nav-item" data-view="settings"><svg class="icon"><use href="#i-settings"/></svg><span>Настройки</span></button>
       <button class="nav-item" data-view="about"><svg class="icon"><use href="#i-info"/></svg><span>О системе</span></button>
     </nav>
-    <div class="sidebar-footer">v6.2 · 64x64 · 13 классов</div>
+    <div class="sidebar-footer">v1.2 · 64x64 · 13 классов</div>
   </aside>
 
   <div id="overlay" hidden></div>
@@ -552,7 +555,7 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
       <div class="view-inner">
         <input type="file" id="file-input" accept="image/*" hidden>
         <button type="button" id="drop-zone" class="drop-zone">
-          <svg class="dz-icon" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.4"/><circle cx="9" cy="9.8" r="1.3"/><path d="M5 17l4.3-4.2 3.1 3 2.3-2.2L19 17"/></svg>
+          <svg class="dz-icon" viewBox="0 0 24 24"><use href="#i-image"/></svg>
           <div class="dz-title">Перетащите изображение</div>
           <div class="dz-sub">или нажмите, чтобы выбрать файл</div>
         </button>
@@ -671,7 +674,7 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
 
     <section id="view-about" class="view">
       <div class="view-inner">
-        <div class="about-hero"><div class="brand-mark"><svg class="icon"><use href="#i-sparkles"/></svg></div><h1>Sneaky AI 6.2</h1><p>Искусственный интеллект для распознавания форм и цветов. Улучшенное зрение 64x64 и защита от фонового шума.</p></div>
+        <div class="about-hero"><div class="brand-mark"><svg class="icon"><use href="#i-sparkles"/></svg></div><h1>Sneaky AI 1.2</h1><p>Искусственный интеллект для распознавания форм и цветов. Улучшенное зрение 64x64 и защита от фонового шума.</p></div>
         <div class="spec-grid">
           <div class="spec-card"><div class="spec-label">Архитектура</div><div class="spec-value">ShapeNet CNN + ColorNet MLP</div></div>
           <div class="spec-card"><div class="spec-label">Разрешение</div><div class="spec-value mono">64 × 64 px</div></div>
