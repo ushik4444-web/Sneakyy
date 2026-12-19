@@ -472,7 +472,8 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
 .drop-zone:hover .dz-icon,.drop-zone.drag .dz-icon{transform:translateY(-3px);stroke:#fff}
 /* запрет выделения текста долгим нажатием (кроме полей ввода) */
 html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-input,textarea{-webkit-user-select:text;user-select:text}
+*,*::before,*::after{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+input,textarea{-webkit-user-select:text!important;user-select:text!important}
 .g-stage,.g-edit,.g-res,.g-bet,.g-over{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 img,canvas{-webkit-user-drag:none;user-drag:none}
 </style>
@@ -1481,6 +1482,13 @@ function initGradcam(){
 document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea')) e.preventDefault(); });
   document.addEventListener('selectstart', e => { if (!e.target.closest('input,textarea')) e.preventDefault(); });
+  document.addEventListener('selectionchange', () => {
+    const a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return;
+    const s = window.getSelection();
+    if (s && s.rangeCount && !s.isCollapsed) s.removeAllRanges();
+  });
+  document.addEventListener('dragstart', e => e.preventDefault());
   const splash = document.getElementById('splash-screen');
   splash.addEventListener('click', function() {
       this.classList.add('hidden');
