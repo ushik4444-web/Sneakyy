@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
-<title>Sneaky AI 1.2</title>
+<title>Sneaky AI 6.2</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="shortcut icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -470,6 +470,11 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
 /* 4. иконка загрузки: минимализм */
 .drop-zone .dz-icon{width:46px;height:46px;stroke:#bdbdbd;stroke-width:1.4;margin-bottom:8px}.drop-zone .dz-icon .dz-ring{display:none}
 .drop-zone:hover .dz-icon,.drop-zone.drag .dz-icon{transform:translateY(-3px);stroke:#fff}
+/* запрет выделения текста долгим нажатием (кроме полей ввода) */
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea{-webkit-user-select:text;user-select:text}
+.g-stage,.g-edit,.g-res,.g-bet,.g-over{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,canvas{-webkit-user-drag:none;user-drag:none}
 </style>
 </head>
 <body>
@@ -478,7 +483,7 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
 <div id="splash-screen">
   <div class="splash-content">
     <div class="splash-logo"><svg class="icon"><use href="#i-sparkles"/></svg></div>
-    <h1>Sneaky AI 1.2</h1>
+    <h1>Sneaky AI 6.2</h1>
     <p>Инициализация нейросети...<br>Модуль распознавания форм и цветов</p>
     <div class="splash-tap">Коснитесь экрана, чтобы начать</div>
   </div>
@@ -527,7 +532,7 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
       <button class="nav-item" data-view="settings"><svg class="icon"><use href="#i-settings"/></svg><span>Настройки</span></button>
       <button class="nav-item" data-view="about"><svg class="icon"><use href="#i-info"/></svg><span>О системе</span></button>
     </nav>
-    <div class="sidebar-footer">v1.2 · 64x64 · 13 классов</div>
+    <div class="sidebar-footer">v6.2 · 64x64 · 13 классов</div>
   </aside>
 
   <div id="overlay" hidden></div>
@@ -674,7 +679,7 @@ body.ny .g-play{background:linear-gradient(180deg,#fff,#dff0ff)}
 
     <section id="view-about" class="view">
       <div class="view-inner">
-        <div class="about-hero"><div class="brand-mark"><svg class="icon"><use href="#i-sparkles"/></svg></div><h1>Sneaky AI 1.2</h1><p>Искусственный интеллект для распознавания форм и цветов. Улучшенное зрение 64x64 и защита от фонового шума.</p></div>
+        <div class="about-hero"><div class="brand-mark"><svg class="icon"><use href="#i-sparkles"/></svg></div><h1>Sneaky AI 6.2</h1><p>Искусственный интеллект для распознавания форм и цветов. Улучшенное зрение 64x64 и защита от фонового шума.</p></div>
         <div class="spec-grid">
           <div class="spec-card"><div class="spec-label">Архитектура</div><div class="spec-value">ShapeNet CNN + ColorNet MLP</div></div>
           <div class="spec-card"><div class="spec-label">Разрешение</div><div class="spec-value mono">64 × 64 px</div></div>
@@ -1474,6 +1479,8 @@ function initGradcam(){
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea')) e.preventDefault(); });
+  document.addEventListener('selectstart', e => { if (!e.target.closest('input,textarea')) e.preventDefault(); });
   const splash = document.getElementById('splash-screen');
   splash.addEventListener('click', function() {
       this.classList.add('hidden');
